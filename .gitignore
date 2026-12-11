@@ -1,0 +1,18 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# package-lock.json is intentionally COMMITTED (it pins the exact library
+# versions this brief was verified against: pdfkit 0.21.0, pdfmake 0.3.16,
+# puppeteer 26.1.0).
+
+# Puppeteer's downloaded browsers live outside the repo (~/.cache/puppeteer),
+# so they are not ignored here, but never commit a local browser binary.
+chrome/
+chrome-headless-shell/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

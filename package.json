@@ -1,0 +1,16 @@
+{
+  "name": "nirmaan-project2-pdf-factcheck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fact-check of a Gemini comparison of pdfkit, pdfmake and Puppeteer for a GST invoicing tool (Nirmaan Project 2)",
+  "scripts": {
+    "test:pdfkit": "node scripts/test-pdfkit.js",
+    "test:pdfmake": "node scripts/test-pdfmake.js",
+    "test:puppeteer": "node scripts/test-puppeteer.js"
+  },
+  "dependencies": {
+    "pdfkit": "^0.21.0",
+    "pdfmake": "^0.3.16",
+    "puppeteer": "^26.1.0"
+  }
+}

@@ -70,8 +70,8 @@ Machine: this VM (Linux, 6 GB RAM). Node v24.22.1, npm 10.9.4. Method: `scripts/
 
 | Library | Peak total RSS (one render) | Install footprint | Output PDF |
 |---------|----------------------------|-------------------|------------|
-| pdfkit | 100 MB | 4.7 MB (`node_modules/pdfkit`) | `evidence/pdfkit-invoice.pdf` (24 KB) |
-| pdfmake | 99–103 MB | 12 MB (`node_modules/pdfmake`) | `evidence/pdfmake-invoice.pdf` (25 KB) |
-| Puppeteer | 984 MB, 995 MB (two runs) | ~705 MB (43 KB package + ~696 MB Chrome in `~/.cache/puppeteer`) | `evidence/puppeteer-invoice.pdf` (55 KB) |
+| pdfkit | 100–101 MB | 4.7 MB (`node_modules/pdfkit`) | `evidence/pdfkit-invoice.pdf` (40 KB) |
+| pdfmake | 99–110 MB | 12 MB (`node_modules/pdfmake`) | `evidence/pdfmake-invoice.pdf` (39 KB) |
+| Puppeteer | 937–995 MB (three runs: 937, 984, 995) | ~705 MB (43 KB package + ~696 MB Chrome in `~/.cache/puppeteer`) | `evidence/puppeteer-invoice.pdf` (55 KB) |
 
 Fonts used: Noto Sans Devanagari Regular/Bold and Noto Sans Gujarati Regular/Bold from `/usr/share/fonts/truetype/noto/` (the Google Fonts families the brief names), plus DejaVu Sans Regular/Bold for Latin text (verified to contain U+20B9 ₹). The `₹` sign and Latin digits render in the Noto Indic fonts; English labels were set in DejaVu Sans because the Noto Indic fonts have no Latin glyphs.

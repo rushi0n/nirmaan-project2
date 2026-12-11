@@ -22,10 +22,10 @@ The work was driven by the project brief (Nirmaan Project 2, "Sprint 1: Research
 - **Fix 4 — font mapping:** I first mapped a `Helvetica` family to the Devanagari font files, so all English text rendered as boxes. I replaced it with a real `Latin` family (DejaVu Sans) and set `defaultStyle.font` to `Latin`, using `Deva`/`Guj` only for Indic strings (including splitting the totals lines into two runs).
 
 ### test-puppeteer.js — worked first time
-- No fixes. It launched headless Chromium with `--no-sandbox --disable-dev-shm-usage`, set the invoice HTML, and printed to PDF. The only note is that the Node-process RSS (83 MB) does not include Chromium; the real peak (~990 MB) was measured by `scripts/measure.js`, which sums the whole process tree.
+- No fixes. It launched headless Chromium with `--no-sandbox --disable-dev-shm-usage`, set the invoice HTML, and printed to PDF. The only note is that the Node-process RSS (83 MB) does not include Chromium; the real peak (937–995 MB across three runs) was measured by `scripts/measure.js`, which sums the whole process tree.
 
 ### scripts/measure.js — written because the usual tool was missing
-- `/usr/bin/time -v` does not exist on this VM, so I wrote `measure.js`: it spawns the test command, polls `/proc` every 50 ms, sums the RSS of the process and all descendants, and reports the peak. It is the source of the 100 MB / 103 MB / ~990 MB figures.
+- `/usr/bin/time -v` does not exist on this VM, so I wrote `measure.js`: it spawns the test command, polls `/proc` every 50 ms, sums the RSS of the process and all descendants, and reports the peak. It is the source of the ~100 MB / ~100–110 MB / ~940–995 MB figures.
 
 ## Which claims the AI got right, and which it got wrong
 
@@ -42,11 +42,11 @@ The work was driven by the project brief (Nirmaan Project 2, "Sprint 1: Research
 I re-read the recommendation memo in `README.md` and checked every factual statement against the evidence in `FACT-CHECK-LOG.md`. Findings, and what I did about each:
 
 1. **Finding (fixed): "pdfkit is the only library that passes all five criteria." — WRONG, and contradicted by the memo itself.** The memo later says pdfmake "also passes all five criteria on the current version" — and that is correct: pdfmake released a week ago and v0.3.16 patches its known CVEs, so it passes C5. Two libraries pass all five, not one. I changed the opening to "pdfkit passes all five criteria, and has the cleanest record." The recommendation is unchanged (pdfkit, on the strength of its zero-CVE record and lightest footprint), but the justification no longer overstates it. Word-neutral edit; the memo stays at 540 words.
-2. **Finding (kept, with a note): "at the month-end peak the server would be swapping or killing renders." — an inference, not a measured fact.** I measured one render peaking at ~990 MB; I did not run 300 renders in ten minutes on a 1 GB server. The statement is a reasonable forecast from the measurement (a second overlapping render would exceed 1 GB), and it is phrased as a consequence ("would be"), not as an observed result. I kept it but record here that it is a forecast, and the memo's next steps tell the team to load-test on the real server before committing.
+2. **Finding (kept, with a note): "at the month-end peak the server would be swapping or killing renders." — an inference, not a measured fact.** I measured one render peaking at 937–995 MB; I did not run 300 renders in ten minutes on a 1 GB server. The statement is a reasonable forecast from the measurement (a second overlapping render would exceed 1 GB), and it is phrased as a consequence ("would be"), not as an observed result. I kept it but record here that it is a forecast, and the memo's next steps tell the team to load-test on the real server before committing.
 3. **Finding (checked, no change): "Puppeteer is the most actively maintained of the three."** Supported: its latest release is the most recent (2 days ago, vs 1 week and 3 weeks), and it has by far the most releases (1,022 versions). It is a judgement, but it follows from the evidence.
-4. **Finding (checked, no change): "the light footprint is the deciding factor."** This is the recommendation's rationale, not a factual claim. It follows from the measurements (100 MB vs ~990 MB peak, 4.7 MB vs ~705 MB install) and the founder's stated 1 GB server. Kept.
+4. **Finding (checked, no change): "the light footprint is the deciding factor."** This is the recommendation's rationale, not a factual claim. It follows from the measurements (~100 MB vs ~940–995 MB peak, 4.7 MB vs ~705 MB install) and the founder's stated 1 GB server. Kept.
 5. **Finding (checked, no change): "Get this wrong and the invoice prints boxes instead of words."** Verified directly: my first pdfkit/pdfmake runs printed boxes for English text set in an Indic font. Kept.
-6. **Finding (checked, no change): all numbers in the memo (100 MB, 4.7 MB, ~990 MB, ~700 MB, 2,000/day, 300 in ten minutes, v0.21.0, six CVEs).** Each matches the fact-check log and the test measurements. No change.
+6. **Finding (checked, no change): all numbers in the memo (100 MB, 4.7 MB, 940–995 MB, ~700 MB, 2,000/day, 300 in ten minutes, v0.21.0, six CVEs).** Each matches the fact-check log and the test measurements. No change.
 
 ## Files
 

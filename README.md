@@ -1,6 +1,6 @@
 # Which PDF library for a GST invoicing tool?
 
-**For:** a founder in Surat building a closed-source commercial GST invoicing tool (Node.js 20, 1 GB RAM server, 2,000 invoices/day, peak 300 in 10 minutes, six-person team). **Question:** Gemini compared pdfkit, pdfmake and Puppeteer; I checked every row against a primary source or a test I ran. **Method:** npm registry, GitHub and NVD for each library, the Puppeteer install docs, then one Node script per library rendering the four sample strings and a three-row table with Noto Sans Devanagari/Gujarati fonts, compared against the same strings in a browser, with peak memory measured. Node v24.22.1 used. Checked 11–12 Dec 2026.
+**For:** a founder in Surat building a closed-source commercial GST invoicing tool (Node.js 20, 1 GB RAM server, 2,000 invoices/day, peak 300 in 10 minutes, six-person team). **Question:** Gemini compared pdfkit, pdfmake and Puppeteer; I checked every row against a primary source or a test I ran. **Method:** npm registry, GitHub and NVD for each library, the Puppeteer install docs, then one Node script per library rendering the four sample strings and a three-row table with Noto Sans fonts, compared against the same strings in a browser, with peak memory measured. Node v24.22.1 used. Checked 11–12 Dec 2026.
 
 ## Five pass/fail criteria (from the founder's requirements)
 
@@ -26,15 +26,15 @@ Gemini's claim first, my verdict after it. Evidence: `FACT-CHECK-LOG.md`.
 | L6 | Bundle size | "1.5 MB" — **partly correct**: installed 4.7 MB | "19.1 MB with Chromium" — **wrong**: installed 12 MB, no Chromium | "350 MB" — **partly correct**: package 43 KB; install ~696 MB Chrome |
 | L7 | GitHub stars | "18k" — **wrong**: 10,743 | "16k" — **wrong**: 12,379 | "89k" — **partly correct**: 95,961 |
 
-**Score:** 9 of 21 correct, 8 wrong, 4 partly correct. Gemini was reliable on licences and rendering, unreliable on maintenance dates, security, install size and stars. Worst: pdfkit and pdfmake looked abandoned ("3 years ago") when both released within three weeks.
+**Score:** 9 of 21 correct, 8 wrong, 4 partly correct. Gemini was reliable on licences and rendering, unreliable on maintenance dates, security, install size and stars. Worst: pdfkit and pdfmake looked abandoned when both released within three weeks.
 
 ## What the tests showed
 
-**Rendering (C1).** All three passed. I rendered the four sample strings plus a three-row table and compared each PDF with the browser. Conjuncts (श्री, क्स) and vowel signs match in all three. Two gotchas: the developer must supply an Indic font (built-in PDF fonts cannot render Devanagari or Gujarati), and each script needs its own font. Screenshots in `evidence/`.
+**Rendering (C1).** All three passed. I rendered the four sample strings plus a three-row table and compared each PDF with the browser. Conjuncts (श्री, क्स) and vowel signs match in all three. Two gotchas: the developer must supply an Indic font, and each script needs its own font. Screenshots in `evidence/`.
 
-**Memory (C2) and install (C3).** pdfkit peaked at ~100 MB and pdfmake at ~100–110 MB per render; installs are 4.7 MB and 12 MB — both pass. Puppeteer peaked at ~940–995 MB and installs to ~705 MB — it fails both on a 1 GB server. Measured with `scripts/measure.js`.
+**Memory (C2) and install (C3).** pdfkit peaked at ~100 MB and pdfmake at ~100–110 MB per render; installs are 4.7 MB and 12 MB — both pass. Puppeteer peaked at ~940–995 MB and installs to ~705 MB — it fails both. Measured with `scripts/measure.js`.
 
-**Security and maintenance (C4, C5).** All three licences allow closed-source commercial use; all are maintained (releases 3 weeks, 1 week, 2 days ago). On CVEs, pdfkit is clean (0 NVD CVEs); pdfmake has six (patched in v0.3.16, but two are server-side SSRF/RCE); Puppeteer's package is clean but its Chromium must be kept updated.
+**Security and maintenance (C4, C5).** All three licences allow closed-source commercial use; all are maintained (releases 3 weeks, 1 week, 2 days ago). On CVEs, pdfkit is clean (0 NVD CVEs); pdfmake has six (patched in v0.3.16); Puppeteer's package is clean but its Chromium must be kept updated.
 
 ## Recommendation memo
 
